@@ -117,6 +117,10 @@ class StopReasonTest(unittest.TestCase):
     def test_complete_answer_is_returned_with_end_turn(self):
         self.assertEqual(step2_stop_reason.run(question(), make_model()), ("end_turn", FULL_ANSWER))
 
+    def test_natural_end_can_have_no_text(self):
+        result = step2_stop_reason.run(question(), lambda messages, tools: reply("end_turn"))
+        self.assertEqual(result, ("end_turn", ""))
+
     def test_cut_off_answer_is_not_sent(self):
         self.assertEqual(step2_stop_reason.run(question(), make_model("cut_off")), ("max_tokens", None))
 

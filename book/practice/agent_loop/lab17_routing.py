@@ -14,3 +14,9 @@ def select(required, high_impact=False):
 if __name__ == "__main__":
     for feature, impact in [("text", False), ("text", True), ("image", False), ("audio", False)]:
         print(feature, "중요", impact, "→", select({feature}, impact))
+
+    # 같은 문장 정리 열 건을 두 경로에 맡겼을 때의 가상 비용이다.
+    total = 10
+    print(f"처음부터 큰 모델 {total * 4}점")
+    for retries in (7, 8):
+        print(f"작은 모델부터 시작해 {retries}건 재처리 {total + retries * 4}점")

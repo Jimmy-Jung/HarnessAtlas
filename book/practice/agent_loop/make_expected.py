@@ -10,6 +10,7 @@ from pathlib import Path
 
 import step1_loop
 import step3_tool_errors
+from lab12_replay import demo as replay_demo
 from fake_model import make_model
 from shop import QUESTION
 
@@ -28,11 +29,11 @@ PRINTED = [
 ]
 
 
-def printed_by(script, habit, *, stdin=None):
+def printed_by(script, habit):
     """독자가 터미널에서 실행했을 때 보는 출력을 그대로 받는다."""
     # -B: 실습 폴더에 __pycache__를 남기지 않는다. -X utf8: 운영체제와 관계없이 한글을 같은 방식으로 받는다.
     command = [sys.executable, "-B", "-X", "utf8", str(HERE / script)] + ([habit] if habit else [])
-    process = subprocess.run(command, input=stdin, capture_output=True, text=True, encoding="utf-8")
+    process = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
     # 1.4절의 비교군은 도우미가 의도적으로 중단한다.
     stopped = (script, habit) == ("step3_tool_errors.py", "stubborn")
     if process.returncode != int(stopped) or (stopped and "실험을 멈췄습니다" not in process.stdout):
@@ -71,11 +72,11 @@ def build():
     files["step3-error-result.json"] = one_block_per_line(messages[3:5])
     # 재생 실습은 위에서 만든 첫 왕복 기록을 읽는다. 빌드 서버에서는 스크립트를 실행하지 않는다.
     for script in sorted(HERE.glob("lab[0-9][0-9]_*.py")):
-        replay = script.name == "lab12_replay.py"
-        files[script.stem + ".txt"] = printed_by(
-            script.name, "--stdin" if replay else None,
-            stdin=files["step1-first-turn.json"] if replay else None,
-        )
+        if script.name == "lab12_replay.py":
+            events = json.loads(files["step1-first-turn.json"])
+            files[script.stem + ".txt"] = replay_demo(events) + "\n"
+        else:
+            files[script.stem + ".txt"] = printed_by(script.name, None)
     return files
 
 

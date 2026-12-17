@@ -1,4 +1,4 @@
-같은 입력 True
-차이 []
-같은 입력 False
-차이 ['system', 'max_tokens']
+같은 입력 True 추가된 필드 {}
+같은 입력 False 추가된 필드 {'system': '항상 짧게 답하기'}
+같은 입력 False 추가된 필드 {'max_tokens': 80}
+같은 입력 False 추가된 필드 {'system': '항상 짧게 답하기', 'max_tokens': 80}

@@ -36,10 +36,10 @@
 | 실행을 허용하고 결과를 확인하는 기준 | [권한 검사](#book/policy)에서 [종합 프로젝트](#book/capstone)까지 |
 | 여러 모델, 동시 편집과 통신 문제 | [모델 선택](#book/model-routing)에서 [스트리밍](#book/stream)까지 |
 
-전체 프로그램부터 보고 싶다면 [16장의 다섯 가지 실행 결과](#book/acceptance)를 먼저 읽어도 좋다. 정상 배송, 잘못 쓴 주문 번호, 규정이 없는 배송, 끊긴 문장, 끝나지 않는 조회가 각각 어떤 답으로 끝나는지 비교할 수 있다. 모르는 용어는 학습 도구의 **기초 지식**에서 본문을 떠나지 않고 확인할 수 있다.
+전체 프로그램부터 보고 싶다면 [16장의 여섯 가지 실행 결과](#book/acceptance)를 먼저 읽어도 좋다. 정상 배송, 잘못 쓴 주문 번호, 규정이 없는 배송, 끊긴 문장, 끝나지 않는 조회, 주문이 없는 상담이 각각 어떤 답으로 끝나는지 비교할 수 있다. 모르는 용어는 학습 도구의 **기초 지식**에서 본문을 떠나지 않고 확인할 수 있다.
 
 모든 날짜와 보상 기준은 가상 쇼핑몰 안에서만 쓰인다. 브라우저는 미리 실행한 결과를 보여 준다. 직접 조건을 바꿔 보고 싶다면 실전 프로젝트에 표시된 파일을 로컬에서 실행한다.
 
-이 책은 Isuru Wijesiri의 [Harness Engineering 101](https://isuruwijesiri.com/harness-engineering-101/)과 동봉된 예제 코드를 참고했다. 배송 상담 사례를 중심으로 학습 순서를 다시 구성했고 원서 각 장으로 연결되는 링크를 본문 아래에 두었다.
+이 책은 Isuru Wijesiri의 [Harness Engineering 101](https://isuruwijesiri.com/harness-engineering-101/)과 [원서 예제 코드](https://github.com/IsuruMaduranga/harness-engineering-101/tree/63a781107e7d5f90490b8583b72017aec91220c9/src/harness)를 참고했다. 배송 상담 사례를 중심으로 학습 순서를 다시 구성했고 원서 각 장으로 연결되는 링크를 본문 아래에 두었다. 이 책의 배송 상담 실습은 `book/practice/agent_loop`에 있다. `v1_chat.py`와 `harness.py` 등은 위 링크에서 열어 보는 원서 파일이다.
 
 이제 주문을 찾아보겠다는 말에서 멈춘 첫 번째 응답을 열어 보자.

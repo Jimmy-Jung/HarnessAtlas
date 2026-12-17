@@ -18,11 +18,22 @@ def replay(events):
     return reply["content"][-1]["name"]
 
 
+def demo(events):
+    request, result = events
+    original = result["content"][0]
+    wrong = {**result, "content": [{**original, "tool_use_id": "t9"}]}
+    missing = {**result, "content": []}
+    duplicate = {**result, "content": [original, original]}
+    lines = []
+    for label, sample in [("원본", result), ("다른 번호", wrong), ("누락", missing), ("중복", duplicate)]:
+        lines.append(f"{label} {replay([request, sample])}")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
-    path = Path(__file__).parent / "expected/step1-first-turn.json"
-    events = json.load(sys.stdin) if "--stdin" in sys.argv else json.loads(path.read_text(encoding="utf-8"))
-    print("원본", replay(events))
-    events[1]["content"][0]["tool_use_id"] = "t9"
-    print("다른 번호", replay(events))
-    events[1]["content"].clear()
-    print("누락", replay(events))
+    if "--stdin" in sys.argv:
+        # 이미 변형한 입력은 그대로 한 번만 검사한다.
+        print(replay(json.load(sys.stdin)))
+    else:
+        path = Path(__file__).parent / "expected/step1-first-turn.json"
+        print(demo(json.loads(path.read_text(encoding="utf-8"))))

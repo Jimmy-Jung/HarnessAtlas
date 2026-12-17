@@ -18,7 +18,9 @@ def via_adapter(question, defaults):
 
 if __name__ == "__main__":
     original = request(QUESTION)
-    for defaults in [{}, {"system": "항상 짧게 답하기", "max_tokens": 80}]:
+    instruction = {"system": "항상 짧게 답하기"}
+    limit = {"max_tokens": 80}
+    for defaults in [{}, instruction, limit, instruction | limit]:
         wrapped = via_adapter(QUESTION, defaults)
-        print("같은 입력", wrapped == original)
-        print("차이", [key for key in wrapped if wrapped[key] != original.get(key)])
+        added = {key: value for key, value in wrapped.items() if key not in original}
+        print("같은 입력", wrapped == original, "추가된 필드", added)

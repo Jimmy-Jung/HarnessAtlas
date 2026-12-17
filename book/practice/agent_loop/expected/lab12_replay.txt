@@ -1,3 +1,4 @@
 원본 get_delivery
 다른 번호 불일치 ['toolu_01'] / ['t9']
 누락 불일치 ['toolu_01'] / []
+중복 불일치 ['toolu_01'] / ['toolu_01', 'toolu_01']

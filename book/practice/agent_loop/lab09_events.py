@@ -24,5 +24,7 @@ if __name__ == "__main__":
     inbox.schedule(6, "상담A", "배송완료")
     inbox.schedule(5, "상담B", "배송완료")
     inbox.schedule(12, "상담A", "다시확인")
+    print("만기 | 꺼낸 시각 | 상담 | 작업")
     for now in [4, 7, 13]:
-        print("현재", now, "전달", list(inbox.poll(now)))
+        for due, owner, job in inbox.poll(now):
+            print(f"{due}초 | {now}초 | {owner} | {job}")

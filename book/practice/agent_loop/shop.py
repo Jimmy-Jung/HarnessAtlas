@@ -28,7 +28,7 @@ def get_delivery(order_id):
 
 TOOLS = {"find_orders": find_orders, "get_delivery": get_delivery}
 
-# 모델에 보내는 도구 설명. 모델은 이 설명만 보고 어떤 도구를 어떤 입력으로 요청할지 정한다.
+# 모델에 보내는 도구 설명. 실습의 가상 모델은 이 인자를 받되 미리 정한 규칙으로 도구를 고른다.
 TOOL_DEFINITIONS = [
     {
         "name": "find_orders",

@@ -2,3 +2,6 @@ text 중요 False → small
 text 중요 True → large
 image 중요 False → large
 audio 중요 False → 사람에게 전달
+처음부터 큰 모델 40점
+작은 모델부터 시작해 7건 재처리 38점
+작은 모델부터 시작해 8건 재처리 42점

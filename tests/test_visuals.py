@@ -4,12 +4,15 @@ import sys
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 EXPECTED = ROOT / "practice" / "agent_loop" / "expected"
 sys.path.insert(0, str(ROOT / "practice" / "agent_loop"))
 
 import step4_turn_limit  # noqa: E402
+from lab15_retrieve import rank, retrieve  # noqa: E402
 
 
 def section(filename):
@@ -59,6 +62,18 @@ class VisualTest(unittest.TestCase):
         growth = {later[1] - earlier[1] for earlier, later in zip(log[1:], log[2:])}
         self.assertEqual(len(growth), 1)
         self.assertIn(f"메시지가 2개, 배열이 {growth.pop()}자씩 커졌다", text)
+
+    def test_ranking_feedback_matches_the_search_program(self):
+        text = section("02-가장-비슷한-문서가-어제-폐기됐다.md")
+        block = text.split(":::experiment\n", 1)[1].split("\n:::", 1)[0]
+        choices = yaml.safe_load(block)["items"]
+        self.assertIn("배송 보상", [query for query, _ in choices])
+        for query, answer in choices:
+            with self.subTest(query=query):
+                score, _ = rank(query, "일반")
+                selected = retrieve(query, "일반")
+                self.assertEqual(re.findall(r"(\d+)점", answer), [str(score)])
+                self.assertIn(selected[0] if selected else "None", answer)
 
     def test_limit_section_states_the_default_limit(self):
         text = section("04-실행-한도.md")

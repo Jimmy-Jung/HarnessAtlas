@@ -3,3 +3,21 @@
 ('해외',) 도구 2 종료 review → 기계식 키보드는 지금 대전 허브에 있고, 12월 17일에 도착할 예정입니다. 보상 기준은 확인이 필요합니다.
 ('일반', 'cut_off') 도구 2 종료 max_tokens → None
 ('일반', 'stubborn', 3) 도구 3 종료 turn_limit → None
+주문 없음 도구 1 종료 review → 키보드 주문을 찾지 못했습니다. 주문하신 계정이 맞는지 확인해 주세요.
+일반 배송 · 한 번 오타
+한도 3 도구 3 종료 turn_limit → None
+toolu_01 find_orders {'keyword': '키보드'}
+  toolu_01 결과 [{"order_id": "A-7731", "item": "기계식 키보드", "ordered": "12월 8일"}]
+toolu_02 get_delivery {'order_id': 'A-7713'}
+  toolu_02 오류 KeyError: 'A-7713'
+toolu_03 get_delivery {'order_id': 'A-7731'}
+  toolu_03 결과 {"status": "배송 중", "location": "대전 허브", "expected": "12월 17일"}
+한도 4 도구 3 종료 end_turn → 기계식 키보드는 지금 대전 허브에 있고, 12월 17일에 도착할 예정입니다. [D2] 배송 지연 보상은 이틀 뒤 검토. 지급 여부는 미정입니다.
+한도 6 도구 3 종료 end_turn → 기계식 키보드는 지금 대전 허브에 있고, 12월 17일에 도착할 예정입니다. [D2] 배송 지연 보상은 이틀 뒤 검토. 지급 여부는 미정입니다.
+일반 배송 · 반복 오류
+toolu_01 find_orders {'keyword': '키보드'}
+  toolu_01 결과 [{"order_id": "A-7731", "item": "기계식 키보드", "ordered": "12월 8일"}]
+toolu_02 get_delivery {'order_id': 'A-7713'}
+  toolu_02 오류 KeyError: 'A-7713'
+toolu_03 get_delivery {'order_id': 'A-7713'}
+  toolu_03 오류 KeyError: 'A-7713'

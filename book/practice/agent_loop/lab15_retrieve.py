@@ -6,11 +6,15 @@ DOCS = [
 ]
 
 
-def retrieve(query, service):
+def rank(query, service):
     terms = set(query.split())
     eligible = [row for row in DOCS if row[1:3] == (service, "현재")]
     ranked = [(len(terms & set(row[3].split())), row) for row in eligible]
-    score, best = max(ranked, default=(0, None))
+    return max(ranked, default=(0, None))
+
+
+def retrieve(query, service):
+    score, best = rank(query, service)
     return best if score >= 2 else None
 
 
@@ -18,3 +22,9 @@ if __name__ == "__main__":
     for query, service in [("배송 지연 보상", "일반"), ("배송 지연 보상", "특급"),
                            ("지금 위치", "일반"), ("배송 지연 보상", "해외")]:
         print(query, service, "→", retrieve(query, service))
+
+    print("일반 배송의 현재 문서와 겹치는 낱말")
+    for query in ["배송 지연 보상", "택배가 늦었어요", "배송 보상", "배송 지연", "배송 지연 보상은"]:
+        score, candidate = rank(query, "일반")
+        selected = retrieve(query, "일반")
+        print(query, "→", candidate[0], f"{score}점", "→", selected[0] if selected else None)

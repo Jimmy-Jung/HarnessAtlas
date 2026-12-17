@@ -21,6 +21,12 @@ def decide(change, owned, latest, approved):
 
 if __name__ == "__main__":
     consent = Change("A-7731", "보관함", 3)
+    owned = {"A-7731"}
     for proposal in [Change("A-7702", "문 앞", 3), Change("A-7731", "보관함", 2),
                      Change("A-7731", "경비실", 3), consent]:
-        print(proposal, decide(proposal, {"A-7731"}, 3, consent))
+        print(proposal, decide(proposal, owned, 3, consent))
+
+    # 고객이 동의를 거뒀다. 주문 버전과 변경안은 그대로다.
+    latest_consent = None
+    print("철회 후 이전 승인 사용", decide(consent, owned, 3, consent))
+    print("철회 후 최신 승인 사용", decide(consent, owned, 3, latest_consent))

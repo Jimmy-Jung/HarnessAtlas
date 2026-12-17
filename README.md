@@ -96,7 +96,7 @@ python step1_loop.py cut_off
 python lab16_desk.py
 ```
 
-`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진을 차례로 보여 줍니다. 미리보기 서버를 켜고 [16장 실험](http://127.0.0.1:8000/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
+`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진, 주문 없음까지 여섯 건을 보여 줍니다. 이어서 같은 일반 배송에 한 번만 오타를 낸 경우와 잘못된 번호를 반복한 경우의 요청과 결과를 비교합니다. 미리보기 서버를 켜고 [16장 실험](http://127.0.0.1:8000/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
 
 1장 `step` 파일 이름 뒤의 낱말은 가상 모델의 버릇입니다. 실제 모델에서 볼 수 있는 실수를 하나씩 켭니다.
 
@@ -129,12 +129,13 @@ uv run atlas check
 
 테스트는 저장한 실행 기록을 다시 만들고 종합 프로젝트의 배송 등급, 오타, 호출 한도를 바꿔 확인합니다. 실습이 없는 절과 실험이 여러 개인 절도 출판할 수 있는지 검사합니다.
 
-미리보기 서버를 켜 둔 상태에서 [기초 지식 모달](tests/basics-dialog.js)과 [전체 절 탐색](tests/book-tour.js)을 브라우저에서 확인할 수 있습니다. 다음 명령에는 `playwright-cli`가 필요합니다.
+미리보기 서버를 켜 둔 상태에서 [기초 지식 모달](tests/basics-dialog.js)과 [전체 절 탐색](tests/book-tour.js), [실험 해설과 기록](tests/experiment-feedback.js)을 브라우저에서 확인할 수 있습니다. 다음 명령에는 `playwright-cli`가 필요합니다.
 
 ```sh
 playwright-cli -s=harness-book open http://127.0.0.1:8000/ --browser=chrome
 playwright-cli -s=harness-book run-code --filename=tests/basics-dialog.js
 playwright-cli -s=harness-book run-code --filename=tests/book-tour.js
+playwright-cli -s=harness-book run-code --filename=tests/experiment-feedback.js
 playwright-cli -s=harness-book close
 ```
 
