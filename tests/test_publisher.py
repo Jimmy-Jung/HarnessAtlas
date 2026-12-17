@@ -48,6 +48,11 @@ class PublisherTest(unittest.TestCase):
                 for link in re.findall(r"""(?:src="|href="|from '\./|@import '\./)([\w.-]+\.(?:js|css|svg))""", data.decode()):
                     self.assertIn(link, self.site, name)
 
+    def test_site_includes_software_and_content_licenses(self):
+        for name in ("LICENSE", "LICENSE-CONTENT"):
+            self.assertEqual(self.site[f"{name}.txt"], (ROOT / name).read_bytes())
+        self.assertIn("CC BY 4.0", self.site["NOTICE.txt"].decode())
+
     def test_dev_server_watches_sources(self):
         watched = source_snapshot(ROOT)
         for path in ("book/intro.md", "book/atlas.yaml", "book/practice/agent_loop/step1_loop.py",

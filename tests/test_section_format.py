@@ -17,6 +17,8 @@ class SectionFormatTest(unittest.TestCase):
         self.root = Path(temp.name)
         for folder in ("book", "web"):
             shutil.copytree(ROOT / folder, self.root / folder)
+        for name in ("LICENSE", "LICENSE-CONTENT"):
+            shutil.copyfile(ROOT / name, self.root / name)
         chapter = next((self.root / "book/content").rglob("01-*.md")).parent
         self.extra = chapter / "05-extra.md"
 

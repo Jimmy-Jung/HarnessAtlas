@@ -29,4 +29,7 @@ def build_site(root: Path) -> dict[str, bytes]:
     web = root / "web"
     public = {name: (web / name).read_text(encoding="utf-8")
               for name in ("reader-extension.js", "lessons.js", "reader-extension.css", "NOTICE.txt")}
-    return reader_files(book, extensions=public) | assets
+    site = reader_files(book, extensions=public) | assets
+    for name in ("LICENSE", "LICENSE-CONTENT"):
+        site[f"{name}.txt"] = (root / name).read_bytes()
+    return site

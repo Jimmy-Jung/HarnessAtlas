@@ -2,7 +2,7 @@
 
 # Harness Atlas
 
-**[온라인 교재 읽기](https://jimmy-jung.github.io/HarnessAtlas/)** · [정식 릴리스](https://github.com/Jimmy-Jung/HarnessAtlas/releases/latest)
+[원고 읽기](book/intro.md) · [내 컴퓨터에서 교재 읽기](#내-컴퓨터에서-교재-읽기) · [실습 실행하기](#실습-실행하기)
 
 “지난주에 주문한 키보드는 어디쯤인가요?” 이 질문을 처리하는 코드를 한 단계씩 만듭니다. 첫 프로그램은 주문을 찾아보겠다고 말하고 멈춥니다. 16장에서는 주문을 조회하고 배송 등급에 맞는 규정을 찾아, 확인한 사실과 아직 답할 수 없는 내용을 구분합니다.
 
@@ -59,8 +59,6 @@
 
 ## 내 컴퓨터에서 교재 읽기
 
-[온라인 교재](https://jimmy-jung.github.io/HarnessAtlas/)는 설치 없이 브라우저에서 읽을 수 있습니다. 릴리스에 첨부된 사이트 ZIP을 내려받았다면 압축을 푼 뒤 `index.html`이 있는 폴더에서 `python -m http.server 8000 --bind 127.0.0.1`을 실행하고 [로컬 교재](http://127.0.0.1:8000/)를 여세요.
-
 원고를 수정하면서 미리 보려면 아래 절차를 따르세요.
 
 [Atlas](https://github.com/Jimmy-Jung/Atlas) 0.4.0의 기본 리더에 배송 문의 수업과 실습을 연결했습니다. uv가 `vendor/`에 포함된 로컬 패키지를 설치하고 `uv.lock`의 해시를 확인합니다.
@@ -98,7 +96,7 @@ python step1_loop.py cut_off
 python lab16_desk.py
 ```
 
-`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진을 차례로 보여 줍니다. [16장 실험](https://jimmy-jung.github.io/HarnessAtlas/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
+`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진을 차례로 보여 줍니다. 미리보기 서버를 켜고 [16장 실험](http://127.0.0.1:8000/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
 
 1장 `step` 파일 이름 뒤의 낱말은 가상 모델의 버릇입니다. 실제 모델에서 볼 수 있는 실수를 하나씩 켭니다.
 
@@ -152,6 +150,6 @@ playwright-cli -s=harness-book close
 
 ## 이용 조건
 
-직접 작성한 교재 원고, 그림, 문제와 실습 코드의 저작권은 JunyoungJung에게 있습니다. 이 저장소에서는 해당 저작물의 재배포나 수정본 공개를 위한 별도 라이선스를 부여하지 않습니다.
-
-Atlas와 TutorAtlas에서 가져온 화면 코드에는 [MIT 라이선스](web/NOTICE.txt)가 적용됩니다. 구문 강조에 사용하는 highlight.js의 라이선스는 [배포본의 고지](https://jimmy-jung.github.io/HarnessAtlas/highlight.LICENSE.md)에서 확인할 수 있습니다. 인용하거나 링크한 외부 자료에는 각 원저작자의 이용 조건이 적용됩니다.
+- 프로그램과 실습 예제 코드에는 [MIT 라이선스](LICENSE)를 적용합니다.
+- 직접 작성한 교재 본문, 문제, 그림과 화면 캡처에는 [CC BY 4.0](LICENSE-CONTENT)을 적용합니다. 소스 파일에 포함된 학습 콘텐츠도 해당합니다. 재사용할 때는 저자 JunyoungJung과 [출처](https://github.com/Jimmy-Jung/HarnessAtlas), [라이선스](https://creativecommons.org/licenses/by/4.0/)를 표시하고 수정한 부분을 밝혀 주세요.
+- Atlas와 TutorAtlas에서 가져온 화면 코드의 이용 조건은 [화면 코드 고지](web/NOTICE.txt)에 있습니다. 구문 강조 라이브러리의 고지는 정적 배포본의 `highlight.LICENSE.md`에 포함됩니다. 인용하거나 링크한 외부 자료에는 각 원저작자의 이용 조건이 적용됩니다.
