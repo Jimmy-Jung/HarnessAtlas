@@ -1,0 +1,4 @@
+text 중요 False → small
+text 중요 True → large
+image 중요 False → large
+audio 중요 False → 사람에게 전달

@@ -1,0 +1,4 @@
+같은 입력 True
+차이 []
+같은 입력 False
+차이 ['system', 'max_tokens']

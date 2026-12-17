@@ -1,0 +1,4 @@
+보고 {'order': 'A-7702', 'location': '문 앞', 'source': '배송표'} 채택 False
+보고 {'order': 'A-7713', 'state': '확인 필요'} 채택 False
+보고 {'order': 'A-7731', 'location': '대전 허브', 'source': '배송표'} 채택 True
+부모 기록 2 개

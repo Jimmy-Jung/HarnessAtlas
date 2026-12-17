@@ -1,0 +1,6 @@
+선택 shop.get_delivery 지침 예정일에는 반드시 ‘예정’ 표시
+실행 전 shop.get_delivery
+실행 후 shop.get_delivery 출력 길이 5
+결과 대전 허브
+선택 returns.lookup 지침 접수일과 처리일 구분
+결과 현재 연결된 도구가 없습니다

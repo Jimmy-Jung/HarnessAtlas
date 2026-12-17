@@ -1,0 +1,5 @@
+{'type': 'tool_result', 'tool_use_id': 't1', 'content': 'A-7731'}
+{'type': 'text', 'text': '고객 정정: 키보드 대신 마우스 패드'}
+{'type': 'text', 'text': '남은 일: 주문 다시 찾기'}
+남은 알림 0
+다음 차례 [{'type': 'tool_result', 'tool_use_id': 't2', 'content': 'A-7702'}]

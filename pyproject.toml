@@ -1,0 +1,22 @@
+# JunyoungJung · 2026-12-16
+[project]
+name = "harness-atlas"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "atlas-book-engine==0.4.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+atlas-book-engine = { path = "vendor/atlas_book_engine-0.4.0-py3-none-any.whl" }
+
+[project.entry-points."atlas.publishers"]
+harness-atlas = "harness_atlas.book:build_site"
+
+[tool.atlas]
+publisher = "harness-atlas"
+sources = ["book", "web", "harness_atlas"]

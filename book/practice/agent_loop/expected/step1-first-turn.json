@@ -1,0 +1,9 @@
+[
+  {"role": "assistant", "content": [
+    {"type": "text", "text": "주문 내역부터 찾아보겠습니다."},
+    {"type": "tool_use", "id": "toolu_01", "name": "find_orders", "input": {"keyword": "키보드"}}
+  ]},
+  {"role": "user", "content": [
+    {"type": "tool_result", "tool_use_id": "toolu_01", "content": "[{\"order_id\": \"A-7731\", \"item\": \"기계식 키보드\", \"ordered\": \"12월 8일\"}]"}
+  ]}
+]

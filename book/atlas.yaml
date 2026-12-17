@@ -1,0 +1,10 @@
+# JunyoungJung · 2026-12-16
+id: harness-atlas
+title: Harness Atlas
+subtitle: 하네스 만들기
+intro: intro.md
+description: 모델을 감싸는 코드를 조금씩 고쳐 가며, 무엇이 깨지고 무엇으로 고치는지 직접 실행해 익힙니다.
+language: ko
+preset: textbook
+theme: default
+sources: [practice]

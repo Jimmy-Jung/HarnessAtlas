@@ -1,0 +1,49 @@
+/* JunyoungJung · 2026-12-16 */
+.guide-resume > svg:last-child { margin-left: auto; }
+.guide-resume > small + svg:last-child { margin-left: 0; }
+.basics-content .book-apply { margin: 20px 0; padding: 16px; background: var(--surface); border-radius: 12px; }
+.basics-content .book-apply p { margin-top: 6px; }
+.basics-content p + .textlink { margin-top: 20px; }
+
+/* 첫 호출은 오른쪽에서 들어오고, 도구 결과는 왼쪽 선을 따라 돌아온다. */
+.exit-arrow.incoming::after { left: 1px; right: auto; transform: rotate(135deg); }
+.textbook.reading > .opening { font-size: calc(var(--text-size) + 1px); }
+.textbook.reading .book-diagram figcaption { font-size: 14px; }
+.textbook.reading .extra summary { font-weight: 600; }
+.textbook.reading .extra .atlas-reference { margin: 10px 0; }
+.textbook.reading .extra .atlas-reference a { font-size: 15px; }
+.textbook.reading > .book-apply a { font-size: 14px; }
+.harness-guide section { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.harness-guide .atlas-definition { margin-block: 21px; }
+.harness-guide .atlas-quiz p { margin-top: 10px; }
+.harness-guide .atlas-experiment-feedback p { font-size: 15px; }
+.harness-guide .atlas-reference { margin-block: 12px; }
+.harness-guide summary { line-height: 1.6; }
+.layer-board { word-break: keep-all; overflow-wrap: anywhere; }
+.layer-board .term[aria-current] { color: var(--accent); box-shadow: inset 0 0 0 1px #a7c9ff; }
+.atlas-space .map-context { margin-bottom: 20px; }
+.atlas-space [hidden] { display: none; }
+.atlas-space .record-row { overflow-wrap: anywhere; }
+.atlas-space .record-row small { white-space: normal; }
+@media (max-width: 620px) {
+ .map-choice select { flex: auto; width: 100%; }
+}
+.harness-guide :is(h2,h3) { margin: 22px 0 12px; }
+.harness-guide .textlink, .harness-guide .primary { margin-block: 12px; }
+.harness-guide pre { max-width: 100%; overflow: auto; background: var(--surface); padding: 16px; border-radius: 10px; line-height: 1.7; }
+.harness-guide .lab-events { margin-block: 24px; }
+.harness-guide [disabled] { opacity: .65; cursor: default; }
+.harness-guide .map-context a { margin-right: 12px; }
+#book-tools .tool-body > .textlink { margin-top: 14px; }
+#main .map-context .visual { background: white; }
+@media (max-width: 660px) {
+ .book-mode #bar .icon { min-width: 30px; }
+ .harness-guide .atlas-experiment-feedback p { font-size: 14px; }
+ #workspace-pages a { flex-shrink: 0; }
+}
+
+.evidence-steps select {
+ width: 100%; min-width: 0; max-width: 100%; padding: 10px;
+ font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.harness-guide .lab-events li { overflow-wrap: anywhere; }

@@ -1,0 +1,4 @@
+Change(order='A-7702', destination='문 앞', version=3) 거부
+Change(order='A-7731', destination='보관함', version=2) 다시 조회
+Change(order='A-7731', destination='경비실', version=3) 승인 요청
+Change(order='A-7731', destination='보관함', version=3) 실행 가능
