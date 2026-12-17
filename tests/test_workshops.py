@@ -25,7 +25,7 @@ class WorkshopTest(unittest.TestCase):
     def test_ambiguous_orders_do_not_start_delivery_lookup(self):
         with patch.object(lab04_dispatch, "dispatch") as dispatch:
             self.assertIn("확인", lab04_dispatch.resolve([]))
-            self.assertIn("골라", lab04_dispatch.resolve([{}, {}]))
+            self.assertEqual(lab04_dispatch.resolve([{}, {}]), "주문일을 골라 주세요")
             dispatch.assert_not_called()
 
     def test_prefix_and_window_are_separate(self):
@@ -65,6 +65,9 @@ class WorkshopTest(unittest.TestCase):
 
     def test_policy_must_be_current_applicable_and_relevant(self):
         self.assertEqual(retrieve("배송 지연 보상", "일반")[0], "D2")
+        self.assertEqual(retrieve("배송 지연", "일반")[0], "D2")
+        self.assertIsNone(retrieve("배송 보상", "일반"))
+        self.assertIsNone(retrieve("택배가 늦었어요", "일반"))
         self.assertIsNone(retrieve("배송", "일반"))
         self.assertIsNone(retrieve("배송 지연 보상", "해외"))
 
