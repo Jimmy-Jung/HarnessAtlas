@@ -2,6 +2,8 @@
 
 # Harness Atlas
 
+**[온라인 교재 읽기](https://jimmy-jung.github.io/HarnessAtlas/)** · [정식 릴리스](https://github.com/Jimmy-Jung/HarnessAtlas/releases/latest)
+
 “지난주에 주문한 키보드는 어디쯤인가요?” 이 질문을 처리하는 코드를 한 단계씩 만듭니다. 첫 프로그램은 주문을 찾아보겠다고 말하고 멈춥니다. 16장에서는 주문을 조회하고 배송 등급에 맞는 규정을 찾아, 확인한 사실과 아직 답할 수 없는 내용을 구분합니다.
 
 [들어가며](book/intro.md)부터 읽거나 [종합 프로젝트](book/practice/agent_loop/lab16_desk.py)를 먼저 실행해 보세요. **5부 20장 37절**로 구성했습니다. 1장부터 16장까지는 상담 프로그램을 만들고, 부록 네 장에서 모델을 바꾸거나 작업이 겹치거나 통신이 끊기는 경우를 다룹니다.
@@ -55,7 +57,11 @@
 | 19. C 계획 모드 | [계획을 읽는 동안 주문을 바꾸지 않기](book/content/05-부록/19-C-계획-모드/01-계획을-읽는-동안-주문을-바꾸지-않기.md) | [`lab19_plan.py`](book/practice/agent_loop/lab19_plan.py) |
 | 20. D 전송 실패와 스트리밍 | [같은 요청을 어디서 다시 보낼까](book/content/05-부록/20-D-전송-실패와-스트리밍/01-같은-요청을-어디서-다시-보낼까.md) · [마지막 조각이 오기 전에는](book/content/05-부록/20-D-전송-실패와-스트리밍/02-마지막-조각이-오기-전에는.md) | [`lab20_delivery.py`](book/practice/agent_loop/lab20_delivery.py) |
 
-## 교재 읽기
+## 내 컴퓨터에서 교재 읽기
+
+[온라인 교재](https://jimmy-jung.github.io/HarnessAtlas/)는 설치 없이 브라우저에서 읽을 수 있습니다. 릴리스에 첨부된 사이트 ZIP을 내려받았다면 압축을 푼 뒤 `index.html`이 있는 폴더에서 `python -m http.server 8000 --bind 127.0.0.1`을 실행하고 [로컬 교재](http://127.0.0.1:8000/)를 여세요.
+
+원고를 수정하면서 미리 보려면 아래 절차를 따르세요.
 
 [Atlas](https://github.com/Jimmy-Jung/Atlas) 0.4.0의 기본 리더에 배송 문의 수업과 실습을 연결했습니다. uv가 `vendor/`에 포함된 로컬 패키지를 설치하고 `uv.lock`의 해시를 확인합니다.
 
@@ -92,7 +98,7 @@ python step1_loop.py cut_off
 python lab16_desk.py
 ```
 
-`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진을 차례로 보여 줍니다. [16장 실험](http://127.0.0.1:8000/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
+`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진을 차례로 보여 줍니다. [16장 실험](https://jimmy-jung.github.io/HarnessAtlas/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
 
 1장 `step` 파일 이름 뒤의 낱말은 가상 모델의 버릇입니다. 실제 모델에서 볼 수 있는 실수를 하나씩 켭니다.
 
@@ -115,7 +121,7 @@ python lab16_desk.py
 
 실습이 있는 절은 [book/lessons.json](book/lessons.json)에 절 ID를 키로 등록합니다. `script`는 확장자를 뺀 Python 파일명, `logs`는 실행 결과 파일명 목록, `question`은 수업 질문, `basics`는 기초 용어와 설명입니다. 여러 절이 한 실습을 공유할 수 있습니다. 이 목록은 입문 수업, 기초 지식 모달, 실전 프로젝트, 근거 찾기, 시뮬레이터에서 함께 사용합니다. [화면 코드 안내](web/NOTICE.txt)에서 라이선스를 확인할 수 있습니다.
 
-본문의 코드와 실행 결과는 원고에 복사하지 않고 `practice/`의 파일에서 가져옵니다. 실습 코드를 고쳤다면 실행 결과 파일을 다시 만들고 검사합니다.
+본문의 코드와 실행 결과는 원고에 복사하지 않고 `practice/`의 파일에서 가져옵니다. 실습 코드를 고쳤다면 저장소 루트에서 실행 결과 파일을 다시 만들고 검사합니다.
 
 ```sh
 python practice/agent_loop/make_expected.py
@@ -143,3 +149,9 @@ playwright-cli -s=harness-book close
 - Isuru Wijesiri, [Harness Engineering 101](https://isuruwijesiri.com/harness-engineering-101/). 하네스를 작은 코드에서 키워 가며 설명한다는 접근을 이 책에서 배웠습니다. 이 교재의 구성, 사례, 코드, 문장은 새로 썼습니다.
 - [Claude 문서](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). 응답과 도구 결과의 형식, 종료 사유는 이 문서를 따릅니다.
 - [TutorAtlas](https://jimmy-jung.github.io/TutorAtlas/). 개념 설명은 이 교재의 해당 절로 연결합니다.
+
+## 이용 조건
+
+직접 작성한 교재 원고, 그림, 문제와 실습 코드의 저작권은 JunyoungJung에게 있습니다. 이 저장소에서는 해당 저작물의 재배포나 수정본 공개를 위한 별도 라이선스를 부여하지 않습니다.
+
+Atlas와 TutorAtlas에서 가져온 화면 코드에는 [MIT 라이선스](web/NOTICE.txt)가 적용됩니다. 구문 강조에 사용하는 highlight.js의 라이선스는 [배포본의 고지](https://jimmy-jung.github.io/HarnessAtlas/highlight.LICENSE.md)에서 확인할 수 있습니다. 인용하거나 링크한 외부 자료에는 각 원저작자의 이용 조건이 적용됩니다.

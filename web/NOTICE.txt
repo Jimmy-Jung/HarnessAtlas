@@ -1,4 +1,8 @@
-JunyoungJung · 2026-12-16 · Atlas 0.3.0 및 TutorAtlas에서 가져온 화면 코드에 적용합니다.
+JunyoungJung · 2026-12-17
+화면 확장 코드의 원본은 Atlas 0.3.0과 TutorAtlas입니다.
+이 교재를 빌드하는 Atlas 리더 엔진은 0.4.0입니다.
+아래 MIT 라이선스는 해당 화면 코드에 적용됩니다.
+구문 강조에 사용하는 highlight.js의 고지는 배포본의 highlight.LICENSE.md에 있습니다.
 
 MIT License
 
