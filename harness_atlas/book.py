@@ -5,6 +5,21 @@ from pathlib import Path
 
 from atlas import compile_book, reader_files
 
+
+def _check_basics(key, basics):
+    def valid_text(value):
+        return isinstance(value, str) and value.strip() and value.count("`") % 2 == 0
+
+    if not isinstance(basics, dict):
+        raise ValueError(f"{key}: 기초 지식을 항목별로 작성해 주세요.")
+    for field in ("term", "definition", "why", "example", "caution", "question", "answer"):
+        if not valid_text(basics.get(field)):
+            raise ValueError(f"{key}: basics.{field} 내용과 백틱 짝을 확인해 주세요.")
+    steps = basics.get("steps")
+    if not isinstance(steps, list) or not steps or not all(map(valid_text, steps)):
+        raise ValueError(f"{key}: basics.steps에 사례의 진행 순서를 문장 목록으로 적어 주세요.")
+
+
 def build_site(root: Path) -> dict[str, bytes]:
     source = root / "book"
     book, assets = compile_book(source)
@@ -15,6 +30,7 @@ def build_site(root: Path) -> dict[str, bytes]:
     practice = source / "practice/agent_loop"
     lessons = {}
     for key, lesson in catalog.items():
+        _check_basics(key, lesson.get("basics"))
         script, logs = lesson["script"], lesson["logs"]
         for name in [script, *logs]:
             if not re.fullmatch(r"[a-zA-Z0-9_-]+", name):

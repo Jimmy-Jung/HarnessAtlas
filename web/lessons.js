@@ -9,7 +9,8 @@ const byId = new Map(sections.map(item => [item.id, item]))
 const path = (page, item) => '#' + page + '/' + encodeURIComponent(item.id)
 const title = item => esc(item.label + ' ' + item.title)
 const readLink = item => `<a class="textlink" href="${path('book', item)}">${title(item)} ${I('arrow', 15)}</a>`
-const basicTerms = Object.fromEntries(Object.entries(lessons).map(([id, lesson]) => [id, lesson.basics]))
+const topic = item => lessons[item.id]?.basics
+const term = item => topic(item)?.term ?? item.title
 const chapters = new Map()
 const projects = new Map()
 for (const item of sections) {
@@ -24,16 +25,56 @@ function options(selected) {
   `<optgroup label="${esc(number)}장 · ${esc(group[0].chapter)}">${group.map(s =>
    `<option value="${esc(s.id)}"${s === selected ? ' selected' : ''}>${title(s)}</option>`).join('')}</optgroup>`).join('')
 }
-function foundations(item, withLink = true) {
- const [term, body] = basicTerms[item.id] ?? [item.title, item.summary]
- const link = `<a class="textlink" href="${path('foundations', item)}">기초 지식맵에서 보기 ${I('arrow', 15)}</a>`
- return `<b>${esc(term)}</b><p>${esc(body)}</p>${withLink ? link : ''}`
+// 설명은 일반 텍스트로 저장한다. 백틱 안의 식별자만 코드로 표시한다.
+const inline = value => esc(value).replace(/`([^`]+)`/g, '<code>$1</code>')
+
+function foundations(item) {
+ const basic = topic(item)
+ return `<b>${esc(term(item))}</b><p>${inline(basic?.definition ?? item.summary)}</p>
+  <a class="textlink" href="${path('foundations', item)}">기초 지식맵에서 보기 ${I('arrow', 15)}</a>`
+}
+
+function foundationLesson(item, inDialog = false) {
+ const basic = topic(item)
+ if (!basic) return `<h2>${esc(item.title)}</h2><p>${esc(item.summary)}</p>`
+ const heading = inDialog ? 'h1' : 'h2'
+ const related = [...new Set([...item.prerequisites, ...item.related])]
+  .map(id => byId.get(id)).filter(other => other && topic(other))
+ return `<div class="foundation-lesson">
+  ${inDialog ? `<div class="eyebrow">${title(item)}</div>` : ''}
+  <${heading} class="foundation-title">${esc(basic.term)}</${heading}>
+  <p class="foundation-definition">${inline(basic.definition)}</p>
+  <p>${inline(basic.why)}</p>
+  <div class="foundation-example">
+   <h3>${inline(basic.example)}</h3>
+   <ol>${basic.steps.map(step => `<li>${inline(step)}</li>`).join('')}</ol>
+  </div>
+  <div class="foundation-caution"><b>헷갈리기 쉬운 점</b><p>${inline(basic.caution)}</p></div>
+  <div class="foundation-check">
+   <b>직접 생각해 보기</b>
+   <p>${inline(basic.question)}</p>
+   <details><summary>풀이 보기</summary><p>${inline(basic.answer)}</p></details>
+  </div>
+  ${related.length ? `<nav class="foundation-next" aria-label="이어 읽을 기초 지식">
+   <b>함께 읽기</b>${related.map(other =>
+    `<a class="chip" href="${path('foundations', other)}">${esc(term(other))} ${I('chev',14)}</a>`).join('')}
+  </nav>` : ''}
+ </div>`
+}
+
+function foundationIndex(selected) {
+ return `<nav class="foundation-index" aria-label="기초 주제">${[...chapters].map(([number, items]) =>
+  `<div><h3>${esc(number)}장 · ${esc(items[0].chapter)}</h3>
+   <div class="basics-list">${items.map(item =>
+    `<a href="${path('foundations',item)}"${item === selected ? ' aria-current="page"' : ''}>${esc(term(item))} ${I('chev',16)}</a>`).join('')}
+   </div></div>`).join('')}</nav>`
 }
 
 export function basicsMenu(item) {
- const term = basicTerms[item.id]?.[0] ?? item.title
+ const basic = topic(item)
  return `<nav class="basics-list" aria-label="기초 주제"><b>기초 주제</b>
-  <a href="${path('foundations',item)}">${esc(term)} ${I('chev',16)}</a>
+  <a href="${path('foundations',item)}">${esc(term(item))} ${I('chev',16)}</a>
+  ${basic ? `<p class="foundation-preview">${inline(basic.definition)}</p>` : ''}
   <a href="#foundations">기초 지식맵 전체 보기 ${I('chev',16)}</a></nav>`
 }
 
@@ -41,16 +82,11 @@ export function showBasics(content, link) {
  const id = link.hash.split('/')[1]
  const item = id && byId.get(decodeURIComponent(id))
  if (!item) {
-  content.innerHTML = `<div class="guide"><h1>기초 지식맵</h1>
-   <nav class="basics-list" aria-label="기초 주제">${sections.map(s =>
-    `<a href="${path('foundations',s)}">${esc(basicTerms[s.id]?.[0] ?? s.title)} ${I('chev',16)}</a>`).join('')}
-   </nav></div>`
+  content.innerHTML = `<div class="guide"><h1>기초 지식맵</h1>${foundationIndex()}</div>`
   return
  }
- const [term, body] = basicTerms[item.id] ?? [item.title, item.summary]
- content.innerHTML = `<article class="guide" aria-label="${esc(term)}">
-  <h1>${esc(term)}</h1><p>${esc(body)}</p>
-  ${item.summary && item.summary !== body ? `<div class="book-apply"><b>${title(item)}</b><p>${esc(item.summary)}</p></div>` : ''}
+ content.innerHTML = `<article class="guide" aria-label="${esc(term(item))}">
+  ${foundationLesson(item, true)}
   <a class="textlink" href="#foundations">기초 지식맵 전체 보기 ${I('arrow',16)}</a></article>`
 }
 
@@ -106,9 +142,9 @@ export function decorateArticle(article, item) {
  }
  const apply = [...article.querySelectorAll('h2')].find(h => h.textContent === '배송 문의에 적용하기')
  const lesson = lessons[item.id]
- if (apply && lesson && basicTerms[item.id]) {
+ if (apply && lesson && topic(item)) {
   apply.insertAdjacentHTML('beforebegin', `<div class="word-list"><b>${I('book',16)} 용어 풀이</b>
-   <a class="term-tip" href="${path('foundations', item)}">${esc(basicTerms[item.id][0])}</a>
+   <a class="term-tip" href="${path('foundations', item)}">${esc(term(item))}</a>
    <a class="term-tip" href="${path('map', item)}">${esc(item.subtitle)}</a></div>`)
  }
  if (lesson) {
@@ -294,14 +330,13 @@ export function lessonPage(root, page, item, choice) {
   case 'learn':
    root.innerHTML = frame('입문 수업', title(item), steps(page,item) +
     `<div class="student"><span>${esc(item.chapter)}</span><strong>${esc(lessons[item.id]?.question ?? item.title)}</strong></div>
-     <p>${esc(item.summary)}</p><div class="map-context">${foundations(item, false)}</div>
+     <p>${esc(item.summary)}</p>${foundationLesson(item)}
      ${activity(item,'.atlas-quiz')}<div class="guide-footer">${readLink(item)}
      <a class="btn" href="${path('project',item)}">실전 프로젝트</a></div>`)
    break
   case 'foundations':
    root.innerHTML = frame('기초 지식맵', '하네스를 읽기 위한 기초', steps(page,item) +
-    `<div class="map-context">${foundations(item, false)}${readLink(item)}</div>` +
-    group(s => `<a class="textlink" href="${path('foundations',s)}">${esc(basicTerms[s.id]?.[0] ?? s.title)} ${I('arrow',15)}</a>`))
+    foundationLesson(item) + readLink(item) + '<h2>장별 기초 지식</h2>' + foundationIndex(item))
    break
   case 'arch':
    root.innerHTML = frame('아키텍처', '모델과 도구를 잇는 하네스', cycle('배송 문의 한 건이 끝나기까지') +

@@ -38,6 +38,16 @@ class PublisherTest(unittest.TestCase):
                     expected = practice / "expected" / f"{key}.txt"
                     self.assertEqual(log, expected.read_text(encoding="utf-8"))
 
+    def test_foundations_preserve_the_worked_examples_and_answers(self):
+        source = json.loads((ROOT / "book/lessons.json").read_text(encoding="utf-8"))["lessons"]
+        for key, lesson in self.book["lessons"].items():
+            with self.subTest(lesson=key):
+                basic = lesson["basics"]
+                self.assertEqual(basic, source[key]["basics"])
+                self.assertGreaterEqual(len(basic["steps"]), 2)
+                self.assertNotEqual(basic["question"], lesson["question"])
+                self.assertNotEqual(basic["answer"], basic["definition"])
+
     def test_page_and_module_dependencies_are_in_the_build(self):
         index = self.site["index.html"].decode()
         self.assertNotIn("{{", index)

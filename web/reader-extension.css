@@ -1,9 +1,38 @@
 /* JunyoungJung · 2026-12-16 */
 .guide-resume > svg:last-child { margin-left: auto; }
 .guide-resume > small + svg:last-child { margin-left: 0; }
-.basics-content .book-apply { margin: 20px 0; padding: 16px; background: var(--surface); border-radius: 12px; }
-.basics-content .book-apply p { margin-top: 6px; }
-.basics-content p + .textlink { margin-top: 20px; }
+/* 학습 도구, 기초 지식맵과 입문 수업이 같은 설명을 사용한다. */
+.basics-list .foundation-preview { margin: 0 4px 6px; font-size: 14px; line-height: 1.7; }
+.foundation-lesson { margin: 24px 0 18px; }
+.foundation-lesson .foundation-title { margin: 7px 0 14px; font-size: clamp(25px, 3vw, 31px); line-height: 1.35; }
+.foundation-lesson .foundation-definition { margin-bottom: 10px; font-weight: 600; color: var(--ink); }
+:is(.foundation-lesson, .foundation-preview, .map-context) code {
+ font: .91em ui-monospace, monospace; color: var(--blue-ink);
+ background: var(--tint); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; white-space: normal;
+}
+.foundation-example { background: var(--surface); padding: 18px 20px; border-radius: 12px; margin: 20px 0; }
+.foundation-example h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.5; }
+.foundation-example ol { margin: 0; padding-left: 1.5em; }
+.foundation-example li { padding-left: .3em; color: var(--body); font-size: 16px; }
+.foundation-example li + li { margin-top: 8px; }
+.foundation-example li::marker { color: var(--accent); font-weight: 700; }
+.foundation-caution { padding-left: 15px; border-left: 3px solid var(--line); }
+.foundation-caution b, .foundation-check b { display: block; margin-bottom: 5px; font-size: 14px; color: var(--amber); }
+.foundation-check { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 22px; }
+.foundation-check b { color: var(--teal); }
+.foundation-check summary { width: fit-content; cursor: pointer; color: var(--accent); font-weight: 600; padding: 11px 0; }
+.foundation-check details[open] p { padding: 12px 16px; background: var(--surface); border-radius: 10px; }
+.foundation-next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+.foundation-next b { font-size: 14px; margin-right: 4px; }
+.foundation-next .chip { min-height: 38px; white-space: normal; }
+.foundation-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px 24px; }
+.foundation-index h3 { margin: 0; color: var(--muted); font-size: 14px; }
+.foundation-index .basics-list { margin-top: 8px; }
+.foundation-index [aria-current="page"] { background: var(--tint); }
+@media (max-width: 620px) {
+ .foundation-example { padding: 14px; }
+ .foundation-next b { width: 100%; }
+}
 
 /* 첫 호출은 오른쪽에서 들어오고, 도구 결과는 왼쪽 선을 따라 돌아온다. */
 .exit-arrow.incoming::after { left: 1px; right: auto; transform: rotate(135deg); }

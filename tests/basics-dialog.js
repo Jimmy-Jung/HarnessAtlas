@@ -1,4 +1,4 @@
-// JunyoungJung · 2026-12-16 · 교재를 열고 playwright-cli run-code --filename=tests/basics-dialog.js
+// JunyoungJung · 2026-12-17 · 교재를 열고 playwright-cli run-code --filename=tests/basics-dialog.js
 async page => {
  const url = page.url().split('#')[0] + '#book/stop-reason'
  const errors = []
@@ -35,21 +35,48 @@ async page => {
    await modal.getByRole('heading', {name: '응답과 종료 사유'}).waitFor()
    await reader.keyboard.press('Shift+Tab')
    check(await modal.evaluate(el => el.contains(document.activeElement)), '모달 안에서 키보드 이동')
+   const answer = modal.locator('.foundation-check details p')
+   check(await answer.isHidden(), '풀이를 먼저 노출하지 않음')
+   await modal.locator('.foundation-check summary').click()
+   await answer.waitFor()
+   check((await answer.innerText()).includes('max_tokens'), '종료 사유 풀이')
+   await modal.locator('.foundation-next a[href="#foundations/agent-loop"]').click()
+   await modal.getByRole('heading', {name: '메시지 배열'}).waitFor()
+   check(await modal.locator('.basics-content').evaluate(el => !el.scrollTop), '관련 주제 처음부터 읽기')
    await modal.getByRole('link', {name: '기초 지식맵 전체 보기'}).click()
    await modal.getByRole('link', {name: '반복 횟수'}).click()
    await modal.getByRole('heading', {name: '반복 횟수'}).waitFor()
    await close(topic, true)
    await all.click()
    await modal.getByRole('heading', {name: '기초 지식맵'}).waitFor()
+   const topics = await modal.locator('.foundation-index a').evaluateAll(links =>
+    links.map(link => ({url: link.href, title: link.textContent.trim()})))
+   check(topics.length === 37 && new Set(topics.map(t => t.url)).size === topics.length, '장별 주제 목록')
    await close(all, false)
    await previous.click()
    await modal.getByRole('heading', {name: /한 번 호출에서 반복으로/}).waitFor()
    await modal.locator('.basics-content').evaluate(el => { el.scrollTop = 300 })
    await close(previous, true)
+   const lesson = reader.locator('main .foundation-lesson')
+   for (const item of topics) {
+    await reader.goto(item.url)
+    await lesson.getByRole('heading', {name: item.title, exact: true}).waitFor()
+    check(await lesson.locator('.foundation-example li').count() >= 2, item.title + ' 단계별 예시')
+    await lesson.locator('summary').click()
+    await lesson.locator('details p').waitFor()
+    check(await reader.evaluate(() => document.body.scrollWidth <= innerWidth), item.title + ' 화면 너비')
+   }
+   await reader.goto(url.split('#')[0] + '#learn/agent-loop')
+   await lesson.getByRole('heading', {name: '메시지 배열'}).waitFor()
+   const phrase = await lesson.locator('.foundation-example h3').innerText()
+   await reader.keyboard.press('Control+k')
+   await reader.locator('#q').fill(phrase)
+   await reader.locator('a.result[href="#foundations/agent-loop"]').click()
+   await reader.locator('.foundation-index [aria-current="page"][href="#foundations/agent-loop"]').waitFor()
    check(!errors.length, errors.join(', '))
   } finally {
    await reader.close()
   }
  }
- return '기초 주제·지식맵·선수 지식 모달과 본문 복귀 통과'
+ return '37개 기초 주제·풀이·이어 읽기·검색·본문 복귀 통과 (1360px, 390px)'
 }

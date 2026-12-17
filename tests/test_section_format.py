@@ -43,6 +43,19 @@ class SectionFormatTest(unittest.TestCase):
         self.assertGreater(html.rindex("기록 비교"), html.rindex("<pre>"))
         self.assertTrue(html.rstrip().endswith("<p>끝.</p>"))
 
+    def test_incomplete_foundation_points_to_lesson_and_field(self):
+        path = self.root / "book/lessons.json"
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        entry = catalog["lessons"]["agent-loop"]["basics"]
+        for field, bad in [("answer", "  "), ("steps", []), ("definition", "닫히지 않은 `코드")]:
+            with self.subTest(field=field):
+                original = entry[field]
+                entry[field] = bad
+                path.write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, rf"agent-loop: basics\.{field}"):
+                    build_site(self.root)
+                entry[field] = original
+
     def test_missing_targets_are_still_rejected(self):
         for body in ("[없는 절](#book/missing)", ":::code\nfile: practice/missing.py\n:::"):
             with self.subTest(body=body), self.assertRaisesRegex(ValueError, "missing"):

@@ -56,7 +56,9 @@ export const extension = {
  search({id, title}, add) {
   const lesson = lessons[id]
   if (!lesson) return
-  add('#foundations/' + id, '기초 지식', ...lesson.basics)
+  const {term, definition, why, example, steps, caution, question, answer} = lesson.basics
+  const text = [definition, why, example, ...steps, caution, question, answer].join(' ').replaceAll('`', '')
+  add('#foundations/' + id, '기초 지식', term, text)
   add('#learn/' + id, '입문 수업', lesson.question, title)
   add('#project/' + id, '실전 프로젝트', lesson.file, title + ' ' + lesson.code)
  }
