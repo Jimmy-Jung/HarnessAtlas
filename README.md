@@ -2,7 +2,7 @@
 
 # Harness Atlas
 
-[원고 읽기](book/intro.md) · [내 컴퓨터에서 교재 읽기](#내-컴퓨터에서-교재-읽기) · [실습 실행하기](#실습-실행하기)
+**[온라인 교재 읽기](https://jimmy-jung.github.io/HarnessAtlas/)** · [정식 릴리스](https://github.com/Jimmy-Jung/HarnessAtlas/releases/latest) · [실습 실행하기](#실습-실행하기)
 
 “지난주에 주문한 키보드는 어디쯤인가요?” 이 질문을 처리하는 코드를 한 단계씩 만듭니다. 첫 프로그램은 주문을 찾아보겠다고 말하고 멈춥니다. 16장에서는 주문을 조회하고 배송 등급에 맞는 규정을 찾아, 확인한 사실과 아직 답할 수 없는 내용을 구분합니다.
 
@@ -59,6 +59,14 @@
 
 ## 내 컴퓨터에서 교재 읽기
 
+[온라인 교재](https://jimmy-jung.github.io/HarnessAtlas/)는 설치 없이 읽을 수 있습니다. 오프라인에서 읽으려면 [정식 릴리스](https://github.com/Jimmy-Jung/HarnessAtlas/releases/latest)의 사이트 ZIP을 풀고 `index.html`이 있는 폴더에서 다음 명령을 실행하세요.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+브라우저에서 [로컬 교재](http://127.0.0.1:8000/)를 여세요. Python 실습을 직접 실행하려면 저장소의 소스 코드도 내려받으세요.
+
 원고를 수정하면서 미리 보려면 아래 절차를 따르세요.
 
 [Atlas](https://github.com/Jimmy-Jung/Atlas) 0.4.0의 기본 리더에 배송 문의 수업과 실습을 연결했습니다. uv가 `vendor/`에 포함된 로컬 패키지를 설치하고 `uv.lock`의 해시를 확인합니다.
@@ -96,7 +104,7 @@ python step1_loop.py cut_off
 python lab16_desk.py
 ```
 
-`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진, 주문 없음까지 여섯 건을 보여 줍니다. 이어서 같은 일반 배송에 한 번만 오타를 낸 경우와 잘못된 번호를 반복한 경우의 요청과 결과를 비교합니다. 미리보기 서버를 켜고 [16장 실험](http://127.0.0.1:8000/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
+`lab16_desk.py`는 일반 배송, 특급 배송 중 번호 오타, 해외 배송, 응답 잘림, 반복 한도 소진, 주문 없음까지 여섯 건을 보여 줍니다. 이어서 같은 일반 배송에 한 번만 오타를 낸 경우와 잘못된 번호를 반복한 경우의 요청과 결과를 비교합니다. [16장 실험](https://jimmy-jung.github.io/HarnessAtlas/#book/acceptance)에서 답변과 종료 사유를 비교하세요.
 
 1장 `step` 파일 이름 뒤의 낱말은 가상 모델의 버릇입니다. 실제 모델에서 볼 수 있는 실수를 하나씩 켭니다.
 
